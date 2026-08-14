@@ -13,7 +13,8 @@ export const ResumePreview = () => {
   const handleExport = async () => {
     setIsExporting(true);
     try {
-      const response = await fetch('http://localhost:3001/api/export/pdf', {
+      const baseUrl = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+      const response = await fetch(`${baseUrl}/api/export/pdf`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ resume: resumeData, templateId: template }),

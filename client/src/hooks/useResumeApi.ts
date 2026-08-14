@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import type { ResumeData, ExtractRequest, GenerateRequest, ATSScoreRequest, CoverLetterRequest, ATSScoreResult, CoverLetterResult } from '@shared/types/resume';
 
-const API_URL = 'http://localhost:3001/api';
+// Fallback to localhost if the env var isn't set, ensuring it always ends with /api
+const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:3001') + '/api';
+
 
 export const useResumeApi = () => {
   const [isLoading, setIsLoading] = useState(false);
