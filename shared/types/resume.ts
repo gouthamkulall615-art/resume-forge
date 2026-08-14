@@ -84,6 +84,8 @@ export interface ResumeData {
   skills: SkillCategory[];
   certifications: CertificationEntry[];
   projects: ProjectEntry[];
+  achievements?: string[];
+  interests?: string[];
   extraction_notes?: string[];
 }
 
@@ -102,21 +104,7 @@ export interface ATSScoreResult {
   suggestions: string[];
 }
 
-/** Part 3 — Tailor */
-export interface BulletChange {
-  section: string;
-  before: string;
-  after: string;
-  reason: string;
-}
-
-export interface TailorResult {
-  matched_keywords: string[];
-  missing_keywords: string[];
-  gap_notes: string[];
-  tailored_resume: ResumeData;
-  bullet_change_log: BulletChange[];
-}
+// Removed Tailor feature types
 
 /** Part 5 — Cover Letter */
 export interface CoverLetterResult {
@@ -145,10 +133,7 @@ export interface GenerateRequest {
   instructions?: string;
 }
 
-export interface TailorRequest {
-  resume: ResumeData;
-  jobDescription: string;
-}
+// Removed TailorRequest
 
 export interface ATSScoreRequest {
   resume: ResumeData;

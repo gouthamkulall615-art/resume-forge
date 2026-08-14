@@ -153,5 +153,38 @@
   {{/each}}
   {{/if}}
 
+  <!-- Certifications -->
+  {{#if certifications.length}}
+  <h2>Certifications</h2>
+  {{#each certifications}}
+  <div class="entry">
+    <div class="entry-header">
+      <div class="title">{{name}} {{#if issuer}}({{issuer}}){{/if}}</div>
+      {{#if date}}<div class="date-location">{{date}}</div>{{/if}}
+    </div>
+  </div>
+  {{/each}}
+  {{/if}}
+
+  <!-- Achievements -->
+  {{#if achievements.length}}
+  <h2>Achievements</h2>
+  <ul>
+    {{#each achievements}}
+    <li>{{this}}</li>
+    {{/each}}
+  </ul>
+  {{/if}}
+
+  <!-- Interests -->
+  {{#if interests.length}}
+  <h2>Interests</h2>
+  <div class="skills-category">
+    {{#each interests}}
+    <span style="margin-right: 15px;">{{this}}</span>
+    {{/each}}
+  </div>
+  {{/if}}
+
 </body>
 </html>

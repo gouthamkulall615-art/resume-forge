@@ -17,6 +17,8 @@ const emptyResume: ResumeData = {
   skills: [],
   certifications: [],
   projects: [],
+  achievements: [],
+  interests: [],
 };
 
 export const ResumeProvider: React.FC<{ children: ReactNode }> = ({ children }) => {

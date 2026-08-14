@@ -113,6 +113,14 @@ export const resumeSchema = {
       type: Type.ARRAY,
       items: { type: Type.STRING },
     },
+    achievements: {
+      type: Type.ARRAY,
+      items: { type: Type.STRING },
+    },
+    interests: {
+      type: Type.ARRAY,
+      items: { type: Type.STRING },
+    },
   },
   required: ['contact', 'summary', 'experience', 'education', 'skills', 'certifications', 'projects'],
 };

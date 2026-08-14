@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { ResumeData, ExtractRequest, GenerateRequest, TailorRequest, ATSScoreRequest, CoverLetterRequest, TailorResult, ATSScoreResult, CoverLetterResult } from '@shared/types/resume';
+import type { ResumeData, ExtractRequest, GenerateRequest, ATSScoreRequest, CoverLetterRequest, ATSScoreResult, CoverLetterResult } from '@shared/types/resume';
 
 const API_URL = 'http://localhost:3001/api';
 
@@ -36,7 +36,6 @@ export const useResumeApi = () => {
     error,
     extract: (data: ExtractRequest) => fetchApi<ResumeData>('/extract', data),
     generate: (data: GenerateRequest) => fetchApi<ResumeData>('/generate', data),
-    tailor: (data: TailorRequest) => fetchApi<TailorResult>('/tailor', data),
     atsScore: (data: ATSScoreRequest) => fetchApi<ATSScoreResult>('/ats-score', data),
     coverLetter: (data: CoverLetterRequest) => fetchApi<CoverLetterResult>('/cover-letter', data),
   };

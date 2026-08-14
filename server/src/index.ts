@@ -20,7 +20,6 @@ const upload = multer({ dest: 'uploads/' });
 
 import extractRouter from './routes/extract.js';
 import generateRouter from './routes/generate.js';
-import tailorRouter from './routes/tailor.js';
 import atsScoreRouter from './routes/ats-score.js';
 import coverLetterRouter from './routes/cover-letter.js';
 import exportRouter from './routes/export.js';
@@ -33,7 +32,6 @@ app.get('/api/health', (req, res) => {
 // API Routes
 app.use('/api/extract', extractRouter);
 app.use('/api/generate', generateRouter);
-app.use('/api/tailor', tailorRouter);
 app.use('/api/ats-score', atsScoreRouter);
 app.use('/api/cover-letter', coverLetterRouter);
 app.use('/api/export', exportRouter);
