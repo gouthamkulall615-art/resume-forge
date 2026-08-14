@@ -39,14 +39,14 @@ export const ResumePreview = () => {
   };
 
   return (
-    <div className="h-full flex flex-col bg-slate-50 text-slate-900 rounded-2xl overflow-hidden shadow-2xl">
-      <div className="bg-dark-card border-b border-dark-border p-4 flex justify-between items-center text-slate-200">
+    <div className="h-full flex flex-col bg-slate-100 rounded-2xl overflow-hidden shadow-sm border border-dark-border">
+      <div className="bg-dark-card border-b border-dark-border p-4 flex justify-between items-center text-text-main">
         <div className="flex items-center gap-3">
-          <span className="font-medium text-sm">Template:</span>
+          <span className="font-semibold text-sm">Template:</span>
           <select 
             value={template} 
             onChange={(e) => setTemplate(e.target.value as TemplateId)}
-            className="bg-dark-bg border border-dark-border rounded px-2 py-1 text-sm outline-none"
+            className="bg-dark-bg border border-dark-border rounded-lg px-3 py-1.5 text-sm outline-none focus:border-primary-500 transition-colors"
           >
             <option value="professional">Professional</option>
             <option value="modern">Modern</option>
@@ -56,14 +56,14 @@ export const ResumePreview = () => {
         <button 
           onClick={handleExport}
           disabled={isExporting}
-          className="flex items-center gap-2 bg-primary-600 hover:bg-primary-500 disabled:opacity-50 text-white px-4 py-1.5 rounded-lg text-sm font-medium transition-colors"
+          className="flex items-center gap-2 bg-primary-600 hover:bg-primary-700 disabled:opacity-50 text-white px-4 py-2 rounded-lg text-sm font-medium transition-all shadow-sm"
         >
           {isExporting ? <Loader2 size={16} className="animate-spin" /> : <Download size={16} />}
           Export PDF
         </button>
       </div>
 
-      <div className="p-8 overflow-y-auto flex-1">
+      <div className="p-4 md:p-8 overflow-y-auto flex-1 custom-scrollbar">
         {/* Simple React render of the resume for preview */}
         <div className="max-w-[21cm] mx-auto bg-white min-h-[29.7cm] p-10 shadow-sm border border-slate-200">
           <div className="text-center border-b border-slate-300 pb-4 mb-4">

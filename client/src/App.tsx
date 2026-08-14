@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { ResumeProvider } from './context/ResumeContext';
+import { ThemeProvider } from './context/ThemeProvider';
 import { Layout } from './components/layout/Layout';
 import { LandingPage } from './pages/LandingPage';
 import { BuilderPage } from './pages/BuilderPage';
@@ -9,7 +10,8 @@ import { CoverLetterPage } from './pages/CoverLetterPage';
 
 function App() {
   return (
-    <ResumeProvider>
+    <ThemeProvider>
+      <ResumeProvider>
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Layout />}>
@@ -22,6 +24,7 @@ function App() {
         </Routes>
       </BrowserRouter>
     </ResumeProvider>
+    </ThemeProvider>
   );
 }
 
