@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useResumeApi } from '../hooks/useResumeApi';
 import { useResumeContext } from '../context/ResumeContext';
 import { BarChart, Loader2, CheckCircle2, XCircle } from 'lucide-react';
-import { ATSScoreResult } from '../../../../shared/types/resume';
+import type { ATSScoreResult } from '@shared/types/resume';
 
 export const ATSPage = () => {
   const { resumeData } = useResumeContext();

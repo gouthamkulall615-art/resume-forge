@@ -109,6 +109,10 @@ export const resumeSchema = {
         required: ['id', 'name', 'description', 'technologies', 'bullets'],
       },
     },
+    extraction_notes: {
+      type: Type.ARRAY,
+      items: { type: Type.STRING },
+    },
   },
   required: ['contact', 'summary', 'experience', 'education', 'skills', 'certifications', 'projects'],
 };

@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, ReactNode } from 'react';
-import { ResumeData } from '../../../../shared/types/resume';
+import type { ResumeData } from '@shared/types/resume';
 
 interface ResumeContextType {
   resumeData: ResumeData | null;

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ResumeData, ExtractRequest, GenerateRequest, TailorRequest, ATSScoreRequest, CoverLetterRequest, TailorResult, ATSScoreResult, CoverLetterResult } from '../../../../shared/types/resume';
+import type { ResumeData, ExtractRequest, GenerateRequest, TailorRequest, ATSScoreRequest, CoverLetterRequest, TailorResult, ATSScoreResult, CoverLetterResult } from '@shared/types/resume';
 
 const API_URL = 'http://localhost:3001/api';
 

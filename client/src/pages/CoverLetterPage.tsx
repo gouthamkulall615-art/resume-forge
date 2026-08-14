@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useResumeApi } from '../hooks/useResumeApi';
 import { useResumeContext } from '../context/ResumeContext';
 import { PenTool, Loader2, Copy, Check } from 'lucide-react';
-import { CoverLetterResult } from '../../../../shared/types/resume';
+import type { CoverLetterResult } from '@shared/types/resume';
 
 export const CoverLetterPage = () => {
   const { resumeData } = useResumeContext();

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useResumeContext } from '../../context/ResumeContext';
 import { Download, Loader2 } from 'lucide-react';
-import { TemplateId } from '../../../../shared/types/resume';
+import type { TemplateId } from '@shared/types/resume';
 
 export const ResumePreview = () => {
   const { resumeData } = useResumeContext();

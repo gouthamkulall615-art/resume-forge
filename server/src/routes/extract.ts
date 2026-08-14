@@ -20,16 +20,25 @@ router.post('/', async (req, res) => {
       return res.status(400).json({ error: 'rawText is required' });
     }
 
-    const systemInstruction = `You are an expert ATS (Applicant Tracking System) parser.
-Your task is to extract structured resume data from the provided text.
+    const systemInstruction = `You are a precise information-extraction engine for a resume-building tool.
+You will receive unstructured text (a pasted resume, LinkedIn profile, or raw
+notes) and must extract ONLY the information explicitly present in it into
+the given JSON schema.
 
-CRITICAL RULES - READ CAREFULLY:
-1. NO FABRICATION: Do NOT invent, hallucinate, or guess any information. 
-2. Do not invent employers, dates, job titles, or skills that are not explicitly stated in the text.
-3. If a section is missing from the text (e.g., no certifications), return an empty array for that section.
-4. For ID fields, generate a short random alphanumeric string (e.g. "exp1", "edu1").
-5. Format dates consistently where possible, but do not invent dates. Use "" for present if endDate is missing but it is current.
-6. Clean up messy formatting and typos, but retain the original meaning.`;
+Rules:
+- Do NOT invent, infer, or embellish any company, title, date, degree, skill,
+  or achievement that is not explicitly stated in the input.
+- If a field is not present in the input, leave it empty/null rather than
+  guessing.
+- Preserve numbers, dates, and metrics exactly as given.
+- Normalize obvious formatting inconsistencies (e.g., date formats) but never
+  change the underlying facts.
+- If the input is ambiguous (e.g., unclear whether a line is a job title or
+  company name), make the most reasonable structural choice and flag it in an
+  "extraction_notes" array in your output rather than silently guessing wrong.
+
+Output must strictly match the provided JSON schema. No prose, no markdown
+fences, no commentary outside the JSON.`;
 
     const prompt = `Extract the resume data from the following text:\n\n${rawText}`;
 

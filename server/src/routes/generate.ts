@@ -1,46 +1,73 @@
 import { Router } from 'express';
-import { generateStructured } from '../lib/gemini.js';
+import { generateStructured, Type } from '../lib/gemini.js';
 import { resumeSchema } from '../schemas/resumeSchema.js';
 import { ResumeData } from '../../../shared/types/resume.js';
 
 const router = Router();
 
+const bulletsSchema = {
+  type: Type.OBJECT,
+  properties: {
+    bullets: {
+      type: Type.ARRAY,
+      items: { type: Type.STRING },
+    },
+  },
+  required: ['bullets'],
+};
+
 /**
  * POST /api/generate
  * Part 2: Generates, rephrases, or enhances existing resume content.
- * 
- * Rules: Never let the model invent employers, dates, titles, or skills 
- * the user didn't provide.
  */
 router.post('/', async (req, res) => {
   try {
-    const { resume, instructions } = req.body;
+    const { resume, bullets, targetRole, instructions } = req.body;
 
-    if (!resume) {
-      return res.status(400).json({ error: 'resume object is required' });
+    if (!resume && !bullets) {
+      return res.status(400).json({ error: 'Either resume or bullets must be provided' });
     }
 
-    const systemInstruction = `You are an expert resume writer and editor.
-Your task is to improve, rephrase, or enhance the provided resume data.
+    const systemInstruction = `You are an expert resume writer. Rewrite the given resume content following
+these rules:
 
-CRITICAL RULES - READ CAREFULLY:
-1. NO FABRICATION: Do NOT invent, hallucinate, or guess any information.
-2. Only rephrase or enhance the content provided in the input.
-3. Do not add employers, dates, job titles, or skills that are not already present.
-4. Keep the same JSON structure. Return the FULL updated resume object.
-5. If specific instructions are provided, follow them (e.g., "make it more action-oriented").
-6. Improve the professional tone and ensure bullet points start with strong action verbs.`;
+1. Every bullet point should follow an impact-first structure: strong action
+   verb + what was done + measurable result, where a result is available
+   (e.g., "Reduced page load time by 40% by redesigning the caching layer").
+2. Never invent metrics, tools, or outcomes that were not provided or clearly
+   implied by the user's input. If no metric exists, write a strong
+   qualitative bullet instead of fabricating a number.
+3. Eliminate filler phrases ("responsible for," "worked on," "helped with").
+4. Use consistent verb tense: present tense for the current role, past tense
+   for all previous roles.
+5. Keep each bullet to one line where possible, two lines maximum.
+6. No first-person pronouns ("I", "my").
+7. Write a 2–3 sentence professional summary at the top that reflects the
+   target role: ${targetRole || 'Not provided'}, if provided.
+8. Preserve every factual detail (company names, dates, titles) exactly as
+   given — you are only improving the writing, not the facts.
 
-    const prompt = `Here is the current resume data (JSON format):\n${JSON.stringify(resume, null, 2)}
+Output must strictly match the provided JSON schema. No prose outside JSON.`;
+
+    let prompt = '';
+    if (resume) {
+      prompt = `Here is the current resume data (JSON format):\n${JSON.stringify(resume, null, 2)}`;
+    } else {
+      prompt = `Here are the bullet points to rewrite:\n${JSON.stringify(bullets, null, 2)}`;
+    }
     
-${instructions ? `\nInstructions from user: ${instructions}` : '\nPlease improve the writing, specifically the summary and experience bullet points.'}`;
+    if (instructions) {
+      prompt += `\n\nInstructions from user: ${instructions}`;
+    }
 
-    console.log('Calling Gemini API to generate/rephrase resume...');
+    console.log('Calling Gemini API to generate/rephrase resume content...');
     
-    const enhancedData = await generateStructured<ResumeData>(
+    const schemaToUse = resume ? resumeSchema : bulletsSchema;
+    
+    const enhancedData = await generateStructured<any>(
       systemInstruction,
       prompt,
-      resumeSchema
+      schemaToUse
     );
 
     return res.json(enhancedData);

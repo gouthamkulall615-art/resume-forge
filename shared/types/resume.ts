@@ -84,6 +84,7 @@ export interface ResumeData {
   skills: SkillCategory[];
   certifications: CertificationEntry[];
   projects: ProjectEntry[];
+  extraction_notes?: string[];
 }
 
 // ---------------------------------------------------------------------------
@@ -111,15 +112,19 @@ export interface ATSScoreResult {
 }
 
 /** Part 3 — Tailor */
-export interface TailoringNote {
+export interface BulletChange {
   section: string;
-  change: string;
+  before: string;
+  after: string;
   reason: string;
 }
 
 export interface TailorResult {
-  tailoredResume: ResumeData;
-  tailoringNotes: TailoringNote[];
+  matched_keywords: string[];
+  missing_keywords: string[];
+  gap_notes: string[];
+  tailored_resume: ResumeData;
+  bullet_change_log: BulletChange[];
 }
 
 /** Part 5 — Cover Letter */
@@ -143,7 +148,9 @@ export interface ExtractRequest {
 }
 
 export interface GenerateRequest {
-  resume: ResumeData;
+  resume?: ResumeData;
+  bullets?: string[]; // Used when regenerating just a single entry's bullets
+  targetRole?: string;
   instructions?: string;
 }
 
