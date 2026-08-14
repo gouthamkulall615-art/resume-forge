@@ -29,17 +29,17 @@ const atsScoreSchema = {
 // Deterministic structural check
 function performStructuralChecks(resume: ResumeData) {
   const issues = [];
-  
+
   if (!resume.contact.email) issues.push('Missing email address.');
   if (!resume.contact.phone) issues.push('Missing phone number.');
   if (!resume.summary || resume.summary.length < 50) issues.push('Professional summary is too short or missing.');
-  
+
   if (!resume.experience || resume.experience.length === 0) {
     issues.push('No work experience listed.');
   } else {
     resume.experience.forEach((exp, idx) => {
-      if (!exp.startDate) issues.push(`Missing start date for experience: ${exp.jobTitle || 'Role ' + (idx+1)}`);
-      if (exp.bullets.length === 0) issues.push(`No bullet points for experience: ${exp.jobTitle || 'Role ' + (idx+1)}`);
+      if (!exp.startDate) issues.push(`Missing start date for experience: ${exp.title || 'Role ' + (idx + 1)}`);
+      if (exp.bullets.length === 0) issues.push(`No bullet points for experience: ${exp.title || 'Role ' + (idx + 1)}`);
     });
   }
 
@@ -93,7 +93,7 @@ ${JSON.stringify(structuralChecks, null, 2)}
 Please evaluate keyword coverage and structural clarity based on these inputs.`;
 
     console.log('Calling Gemini API for ATS Score...');
-    
+
     const result = await generateStructured<ATSScoreResult>(
       systemInstruction,
       prompt,

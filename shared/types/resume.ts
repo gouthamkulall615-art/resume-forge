@@ -94,6 +94,8 @@ export interface ResumeData {
 // ---------------------------------------------------------------------------
 
 /** Part 4 — ATS Score */
+/** Part 4 — ATS Score */
+
 export interface ATSFix {
   issue: string;
   why_it_matters: string;
@@ -101,7 +103,11 @@ export interface ATSFix {
 }
 
 export interface ATSScoreResult {
-  suggestions: string[];
+  score: number;
+  keyword_coverage?: number;
+  structural_issues: string[];
+  fixes: ATSFix[];
+  suggestions?: string[];
 }
 
 // Removed Tailor feature types
@@ -137,7 +143,7 @@ export interface GenerateRequest {
 
 export interface ATSScoreRequest {
   resume: ResumeData;
-  jobDescription: string;
+  jobDescription?: string;
 }
 
 export interface CoverLetterRequest {

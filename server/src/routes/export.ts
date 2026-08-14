@@ -1,7 +1,8 @@
 import { Router } from 'express';
 import { ResumeData, TemplateId } from '../../../shared/types/resume.js';
 import Handlebars from 'handlebars';
-import puppeteer from 'puppeteer';
+import puppeteer from 'puppeteer-core';
+import chromium from '@sparticuz/chromium';
 import path from 'path';
 import fs from 'fs/promises';
 import { fileURLToPath } from 'url';
@@ -15,7 +16,7 @@ const router = Router();
  * Helper to compile handlebars template
  */
 async function compileTemplate(templateName: string, data: any) {
-  const templatePath = path.join(__dirname, '..', 'templates', `${templateName}.hbs`);
+  const templatePath = path.join(process.cwd(), 'src', 'templates', `${templateName}.hbs`);
   const templateHtml = await fs.readFile(templatePath, 'utf8');
   const template = Handlebars.compile(templateHtml);
   return template(data);
@@ -39,14 +40,17 @@ router.post('/pdf', async (req, res) => {
     // 2. Launch Puppeteer
     // In production, you might want to use a pool of browser instances or a service
     const browser = await puppeteer.launch({
-      headless: true,
-      args: ['--no-sandbox', '--disable-setuid-sandbox'],
+      args: chromium.args,
+      executablePath: await chromium.executablePath(
+        process.env.VERCEL ? undefined : process.env.LOCAL_CHROMIUM_PATH
+      ),
+      headless: 'shell',
     });
-    
+
     const page = await browser.newPage();
-    
+
     // Set content and wait for network to be idle (useful if template loads external fonts)
-    await page.setContent(html, { waitUntil: 'networkidle0' });
+    await page.setContent(html, { waitUntil: 'load' });
 
     // 3. Generate PDF
     const pdfBuffer = await page.pdf({
@@ -68,7 +72,7 @@ router.post('/pdf', async (req, res) => {
       'Content-Disposition': 'attachment; filename="resume.pdf"',
       'Content-Length': pdfBuffer.length,
     });
-    
+
     return res.end(pdfBuffer);
 
   } catch (error) {
