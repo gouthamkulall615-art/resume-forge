@@ -67,7 +67,9 @@ Output must strictly match the provided JSON schema. No prose outside JSON.`;
     const enhancedData = await generateStructured<any>(
       systemInstruction,
       prompt,
-      schemaToUse
+      schemaToUse,
+      'gemini-2.5-pro',
+      0.7
     );
 
     return res.json(enhancedData);

@@ -1,11 +1,12 @@
+import './config.js';
+
 import express from 'express';
 import cors from 'cors';
-import dotenv from 'dotenv';
 import multer from 'multer';
 import { generateStructured } from './lib/gemini.js';
 // We'll import routes here as we build them
 
-dotenv.config();
+
 
 const app = express();
 const port = process.env.PORT || 3001;

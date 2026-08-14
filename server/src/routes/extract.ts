@@ -47,7 +47,9 @@ fences, no commentary outside the JSON.`;
     const extractedData = await generateStructured<ResumeData>(
       systemInstruction,
       prompt,
-      resumeSchema
+      resumeSchema,
+      'gemini-3.6-flash',
+      0.3
     );
 
     return res.json(extractedData);

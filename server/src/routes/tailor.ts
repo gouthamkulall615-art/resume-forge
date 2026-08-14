@@ -73,12 +73,13 @@ Output must strictly match the provided JSON schema. No prose outside JSON.`;
 
     console.log('Calling Gemini API to tailor resume...');
     
-    // We use gemini-2.5-pro here for higher reasoning quality if preferred, but flash is default
+    // Use gemini-2.5-pro for reasoning quality as instructed
     const result = await generateStructured<TailorResult>(
       systemInstruction,
       prompt,
       tailorSchema,
-      'gemini-2.5-flash' // Could use gemini-2.5-pro
+      'gemini-2.5-pro',
+      0.7
     );
 
     return res.json(result);

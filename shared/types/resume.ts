@@ -92,22 +92,13 @@ export interface ResumeData {
 // ---------------------------------------------------------------------------
 
 /** Part 4 — ATS Score */
+export interface ATSFix {
+  issue: string;
+  why_it_matters: string;
+  suggested_fix: string;
+}
+
 export interface ATSScoreResult {
-  overallScore: number; // 0–100
-  keywordMatch: {
-    found: string[];
-    missing: string[];
-    score: number;
-  };
-  formatting: {
-    issues: string[];
-    score: number;
-  };
-  impact: {
-    strong: string[];
-    weak: string[];
-    score: number;
-  };
   suggestions: string[];
 }
 
